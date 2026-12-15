@@ -1,0 +1,8 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Mebellar Uyi{% endblock %}</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body>
+<header class="topbar"><a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">M</span><span>Mebellar <b>Uyi</b></span></a>
+<nav><a href="{{ url_for('index') }}">Katalog</a><a href="{{ url_for('cart') }}">Savatcha <span class="counter">{{ cart_count }}</span></a>
+{% if current_user %}<a href="{{ url_for('my_orders') }}">Buyurtmalarim</a><span class="hello">{{ current_user }}</span><a href="{{ url_for('logout') }}">Chiqish</a>{% else %}<a href="{{ url_for('login') }}">Kirish</a><a class="nav-cta" href="{{ url_for('register') }}">Ro‘yxatdan o‘tish</a>{% endif %}
+<a href="{{ url_for('admin_login') }}" class="admin-link">Admin</a></nav></header>
+<main class="container">{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flashes">{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+{% block content %}{% endblock %}</main><footer><div class="brand"><span class="brand-mark">M</span> Mebellar Uyi</div><p>Uyingizga qulaylik va zamonaviylik olib keling.</p><small>© 2026 Mebellar Uyi · Demo loyiha</small></footer></body></html>
